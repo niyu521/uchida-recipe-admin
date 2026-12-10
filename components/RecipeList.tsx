@@ -36,11 +36,11 @@ export function RecipeList() {
             <input type="search" aria-label="レシピを検索" placeholder="レシピ名・商品名で検索" value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
           <select aria-label="商品" value={product} onChange={(event) => setProduct(event.target.value)}>
-            <option value="">すべての商品</option>
+            <option value="">全商品</option>
             {products.map((name) => <option key={name}>{name}</option>)}
           </select>
           <select aria-label="掲載状況" value={status} onChange={(event) => setStatus(event.target.value)}>
-            <option value="">すべての掲載状況</option>
+            <option value="">全ステータス</option>
             <option value="published">掲載中</option>
             <option value="draft">下書き</option>
           </select>
