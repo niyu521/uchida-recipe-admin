@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
+  ChartNoAxesCombined,
   LayoutDashboard,
   Menu,
   PanelLeftClose,
@@ -13,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { brand } from "@/lib/config";
+import { isReportKind, webReportTitles } from "@/lib/analytics/types";
 
 const MIN = 180;
 const MAX = 360;
@@ -20,6 +22,7 @@ const DEFAULT = 240;
 const navigation = [
   { href: "/", label: "ダッシュボード", Icon: LayoutDashboard },
   { href: "/recipes", label: "レシピ一覧", Icon: BookOpen },
+  { href: "/analytics", label: "アナリティクス", Icon: ChartNoAxesCombined },
 ];
 
 function readSidebar() {
@@ -93,6 +96,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   const active =
     navigation.find(({ href }) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) || navigation[0];
+  const reportKind = pathname.startsWith("/analytics/") ? pathname.split("/")[2] : "";
+  const reportTitle = isReportKind(reportKind) ? webReportTitles[reportKind] : undefined;
 
   return (
     <div
@@ -216,7 +221,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div className="topbar">
             <span>
               ワークスペース <span className="breadcrumb-slash">/</span>{" "}
-              <strong>{active.label}</strong>
+              {reportTitle ? (
+                <>
+                  <Link href="/analytics">{active.label}</Link>
+                  <span className="breadcrumb-slash" aria-hidden="true">/</span>
+                  <strong>{reportTitle}</strong>
+                </>
+              ) : <strong>{active.label}</strong>}
             </span>
             <span className="topbar-note">UI試作</span>
           </div>
