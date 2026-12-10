@@ -3,5 +3,5 @@ export const brand = {
   adminLabel: "レシピ管理画面",
   logo: "/uchida-logo.png",
   sidebarStorageKey: "uchida.recipe-admin.sidebar.v1",
-  siteUrl: "https://uchida-recipe-admin.vercel.app",
+  siteUrl: "https://uchida-recipe-admin-niyu.vercel.app",
 } as const;

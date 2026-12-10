@@ -40,7 +40,7 @@ export function RecipeList() {
             {products.map((name) => <option key={name}>{name}</option>)}
           </select>
           <select aria-label="掲載状況" value={status} onChange={(event) => setStatus(event.target.value)}>
-            <option value="">全ステータス</option>
+            <option value="">全状態</option>
             <option value="published">掲載中</option>
             <option value="draft">下書き</option>
           </select>
